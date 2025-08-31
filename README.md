@@ -41,6 +41,8 @@ Output:
 |121        |67.90    |04/03/2022 12:00:00  |
 |263        |100.00    |07/12/2022 12:00:00  |
 
+-----
+
 ## 2. Second Highest Salary
 Imagine you're an HR analyst at a tech company tasked with analyzing employee salaries. Your manager is keen on understanding the pay distribution and asks you to determine the second highest salary among all employees.
 
@@ -78,6 +80,8 @@ Output:
 |second_highest_salary|
 |---------------------|
 |12500                |
+
+-----
 
 ## 3. Sending vs. Opening Snaps
 Assume you're given tables with information on Snapchat users, including their ages and time spent sending and opening snaps.
@@ -161,6 +165,8 @@ Output:
 |26-30      |82.26      |17.74      |
 |31-35      |37.84      |62.16      |
 
+-----
+
 ## 4. Highest-Grossing Items
 Assume you're given a table containing data on Amazon customers and their spending on products in different category, write a query to identify the top two highest-grossing products within each category in the year 2022. The output should include the category, product, and total spend.
 
@@ -201,6 +207,8 @@ Output:
 |appliance  |refrigerator     |299.99        |
 |electronics|vacuum           |486.66        |
 |electronics|wireless headset |467.89        |
+
+-----
 
 ## 5. Top Three Salaries
 As part of an ongoing analysis of salary distribution within the company, your manager has requested a report identifying high earners in each department. A 'high earner' within a department is defined as an employee with a salary ranking among the top three salaries within that department.
@@ -253,3 +261,42 @@ Query:
 |Data Analytics      |James Anderson  |4000       |
 |Data Analytics      |Emma Thompson   |3800       |
 |Data Engineering    |Liam Brown      |13000      |
+
+-----
+
+## 6. Supercloud Customer
+A Microsoft Azure Supercloud customer is defined as a customer who has purchased at least one product from every product category listed in the products table.
+
+Write a query that identifies the customer IDs of these Supercloud customers.
+
+`customer_contracts` table:
+
+|Column Name |Type     |
+|------------|---------|
+|customer_id |integer  |
+|product_id  |integer  |
+|amount      |integer  |
+
+`products` table:
+
+|Column Name      |Type     |
+|-----------------|---------|
+|product_id       |integer  |
+|product_category |string   |
+|product_name     |string   |
+
+Query:
+
+    SELECT
+      cc.customer_id
+    FROM customer_contracts AS cc 
+    LEFT JOIN products AS p 
+    ON cc.product_id = p.product_id
+    GROUP BY cc.customer_id
+    HAVING COUNT(DISTINCT p.product_category) = 3;
+
+Output:
+
+|customer_id|
+|-----------|
+|7          |
